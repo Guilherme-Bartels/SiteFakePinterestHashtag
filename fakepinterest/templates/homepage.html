@@ -1,0 +1,31 @@
+{%extends 'base.html'%}
+
+{%block titulo%}
+FakePinterest
+{%endblock titulo%}
+
+{% block body%}
+<body>
+
+<h1>FakePinterest - No ar!</h1>
+
+<h3>Funcionando!!!</h3>
+
+{% block formulario %}
+<form method="POST">
+ {{ form.csrf_token }}
+
+    {{ form.email.label() }}
+    {{ form.email() }}
+
+    {{ form.senha.label() }}
+    {{ form.senha() }}
+
+    {{ form.botao_confirmacao() }}
+
+</form>
+<a href="{{ url_for('criarconta') }}">Ainda não tem uma conta? Clique aqui para criar</a>
+
+{%endblock %}
+</body>
+{% endblock %}

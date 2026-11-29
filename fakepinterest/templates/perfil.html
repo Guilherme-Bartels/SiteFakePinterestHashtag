@@ -1,0 +1,30 @@
+{%extends 'base.html'%}
+
+{%block titulo%}
+Perfil - {{ usuario }}
+{%endblock titulo%}
+
+{% block body%}
+<body>
+{% include "navbar.html" %}
+
+<h1>Perfil do usuario: {{ usuario.username }}</h1>
+
+{% if form %}
+<form method="POST" enctype="multipart/form-data">
+    {{ form.csrf_token }}
+
+    {{ form.foto() }}
+    {{ form.botao_confirmacao() }}
+
+</form>
+{% endif %}
+
+<!-- Para cada foto que o usúario tem, exibe as fotos -->
+
+{% for foto in usuario.fotos %}
+<img src="{{ url_for('static', filename='fotos_posts/{}'.format(foto.imagem)) }}">
+{% endfor %}
+
+</body>
+{% endblock body%}
