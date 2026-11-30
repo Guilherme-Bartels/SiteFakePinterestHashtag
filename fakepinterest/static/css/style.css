@@ -65,9 +65,10 @@ img {
 }
 
 .bg-imagem-pinterest {
-  width: 100%;
-  position: fixed;
-  top: 50vh;
+    width: 90%;
+    position: absolute;
+    top: 8vh;
+    left: 5%;
 }
 
 .container {
